@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your BizPilot business account.">
+    <title>Create Account | BizPilot</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="auth-layout">
+
+    <section class="auth-visual">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">B</span>
+            <span class="brand-name">BizPilot</span>
+        </a>
+
+        <div class="visual-content">
+            <h1>Your business deserves <span>better management.</span></h1>
+            <p>
+                Bring your business operations together.
+                Start managing customers, products, sales and expenses
+                with BizPilot.
+            </p>
+        </div>
+
+        <div class="visual-footer">
+            © 2026 BizPilot. Built for ambitious businesses.
+        </div>
+    </section>
+
+    <main class="auth-main">
+        <div class="auth-card">
+
+            <h2>Create your account</h2>
+            <p class="auth-subtitle">
+                Set up your account and register your business.
+            </p>
+
+            <div id="form-message" class="message" role="alert"></div>
+
+            <form data-auth-form="register">
+
+                <div class="form-group">
+                    <label for="fullName">Your full name</label>
+                    <input
+                        class="form-control"
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="businessName">Business name</label>
+                    <input
+                        class="form-control"
+                        type="text"
+                        id="businessName"
+                        name="businessName"
+                        placeholder="Enter your business name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Business email address</label>
+                    <input
+                        class="form-control"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="name@company.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input
+                        class="form-control"
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="e.g. 0712345678"
+                        autocomplete="tel"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Create password</label>
+                    <input
+                        class="form-control"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="At least 8 characters"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                    <span class="form-help">
+                        Use at least 8 characters.
+                    </span>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Create your account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </p>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+
+</body>
+</html>
