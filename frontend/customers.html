@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101c2e">
+
+    <title>Customers | BizPilot</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/customers.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="dashboard-brand">
+            <span class="dashboard-brand-icon">B</span>
+            <span>BizPilot</span>
+        </a>
+
+        <div class="sidebar-business">
+            <span class="sidebar-business-label">YOUR BUSINESS</span>
+            <strong id="sidebar-business-name">Loading business...</strong>
+        </div>
+
+        <nav class="dashboard-nav">
+            <span class="nav-section-label">WORKSPACE</span>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">O</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="customers.html" class="nav-link active">
+                <span class="nav-icon">C</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">P</span>
+                <span>Products & Services</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">S</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">I</span>
+                <span>Invoices</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">E</span>
+                <span>Expenses</span>
+            </a>
+
+            <span class="nav-section-label management-label">MANAGEMENT</span>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">R</span>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">U</span>
+                <span>Employees</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">S</span>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div class="help-icon">?</div>
+                <div>
+                    <strong>Need help?</strong>
+                    <span>BizPilot support</span>
+                </div>
+            </div>
+
+            <button type="button" class="logout-button" id="logout-button">
+                Sign out
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+                <button class="mobile-menu-button"
+                        id="mobile-menu-button"
+                        type="button"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="topbar-eyebrow">BUSINESS MANAGEMENT</span>
+                    <h1>Customers</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-date" id="current-date"></div>
+
+                <div class="profile-area">
+                    <div class="profile-avatar" id="profile-avatar">B</div>
+                    <div class="profile-details">
+                        <strong id="profile-email">Loading...</strong>
+                        <span id="profile-role">Business user</span>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="dashboard-content customers-content">
+
+            <div class="customers-heading">
+                <div>
+                    <span class="welcome-label">CUSTOMER MANAGEMENT</span>
+                    <h2>Your customers</h2>
+                    <p>Manage your customer information and relationships.</p>
+                </div>
+
+                <button type="button" class="primary-button" id="add-customer-button">
+                    + Add customer
+                </button>
+            </div>
+
+            <section class="customer-summary">
+                <div class="customer-summary-card">
+                    <span>Total customers</span>
+                    <strong id="total-customers">0</strong>
+                    <small>Registered customer records</small>
+                </div>
+
+                <div class="customer-summary-card">
+                    <span>Individuals</span>
+                    <strong id="individual-count">0</strong>
+                    <small>Individual customers</small>
+                </div>
+
+                <div class="customer-summary-card">
+                    <span>Companies</span>
+                    <strong id="company-count">0</strong>
+                    <small>Business customers</small>
+                </div>
+            </section>
+
+            <section class="customers-panel">
+
+                <div class="customers-toolbar">
+                    <div class="customer-search">
+                        <input
+                            type="search"
+                            id="customer-search"
+                            placeholder="Search customers..."
+                            aria-label="Search customers"
+                        >
+                    </div>
+
+                    <select id="customer-filter" aria-label="Filter customer type">
+                        <option value="">All customer types</option>
+                        <option value="INDIVIDUAL">Individuals</option>
+                        <option value="COMPANY">Companies</option>
+                    </select>
+                </div>
+
+                <div id="customer-message" class="customer-message" role="status"></div>
+
+                <div class="customer-table-wrapper">
+                    <table class="customer-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Contact</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Date added</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customer-table-body">
+                            <tr>
+                                <td colspan="6" class="table-loading">
+                                    Loading customers...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="customer-pagination">
+                    <span id="pagination-info">Showing 0 customers</span>
+
+                    <div>
+                        <button type="button" id="previous-page" disabled>
+                            Previous
+                        </button>
+
+                        <button type="button" id="next-page" disabled>
+                            Next
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <div class="dashboard-footer">
+                <span>© 2026 BizPilot. All rights reserved.</span>
+                <span>Business management made simpler.</span>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- CUSTOMER FORM MODAL -->
+<div class="customer-modal" id="customer-modal" aria-hidden="true">
+
+    <div class="customer-modal-content">
+
+        <div class="modal-heading">
+            <div>
+                <span class="welcome-label">CUSTOMER RECORD</span>
+                <h2 id="modal-title">Add customer</h2>
+                <p>Enter the customer's information below.</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="close-customer-modal"
+                    aria-label="Close">
+                ×
+            </button>
+        </div>
+
+        <form id="customer-form">
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="customer-type">Customer type *</label>
+                    <select id="customer-type" required>
+                        <option value="INDIVIDUAL">Individual</option>
+                        <option value="COMPANY">Company</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="customer-name">Full name / Company name *</label>
+                    <input type="text"
+                           id="customer-name"
+                           maxlength="180"
+                           required
+                           placeholder="Enter customer name">
+                </div>
+
+                <div class="form-field">
+                    <label for="customer-email">Email address</label>
+                    <input type="email"
+                           id="customer-email"
+                           maxlength="255"
+                           placeholder="customer@example.com">
+                </div>
+
+                <div class="form-field">
+                    <label for="customer-phone">Phone number</label>
+                    <input type="tel"
+                           id="customer-phone"
+                           maxlength="30"
+                           placeholder="+27 00 000 0000">
+                </div>
+
+                <div class="form-field">
+                    <label for="customer-tax">Tax number</label>
+                    <input type="text"
+                           id="customer-tax"
+                           maxlength="100"
+                           placeholder="Tax registration number">
+                </div>
+
+                <div class="form-field">
+                    <label for="customer-city">City</label>
+                    <input type="text"
+                           id="customer-city"
+                           maxlength="100"
+                           placeholder="Enter city">
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="customer-address">Address</label>
+                    <textarea id="customer-address"
+                              rows="3"
+                              placeholder="Enter customer address"></textarea>
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+                <button type="button"
+                        class="secondary-button"
+                        id="cancel-customer-button">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="save-customer-button">
+                    Save customer
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="dashboard-toast" id="dashboard-toast" role="status"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/customers.js"></script>
+
+</body>
+</html>

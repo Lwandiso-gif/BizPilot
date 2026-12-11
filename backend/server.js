@@ -10,6 +10,7 @@ const rateLimit = require("express-rate-limit");
 
 const { pool, testConnection } = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const customerRoutes = require("./routes/customerRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -34,6 +35,7 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 app.use("/api/auth", authRoutes);
+app.use("/api/customers", customerRoutes);
 
 // Welcome route
 app.get("/", (req, res) => {

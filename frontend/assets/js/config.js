@@ -4,7 +4,8 @@ const API_BASE_URL = window.location.origin;
 const API_ENDPOINTS = {
     register: `${API_BASE_URL}/api/auth/register`,
     login: `${API_BASE_URL}/api/auth/login`,
-    me: `${API_BASE_URL}/api/auth/me`
+    me: `${API_BASE_URL}/api/auth/me`,
+    customers: `${API_BASE_URL}/api/customers`
 };
 
 const AUTH_STORAGE_KEY = "bizpilot_token";
