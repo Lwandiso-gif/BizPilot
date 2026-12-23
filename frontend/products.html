@@ -1,0 +1,483 @@
+a
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage products, services and inventory with BizPilot.">
+
+    <title>Products & Services | BizPilot</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/products.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="dashboard-brand">
+            <div class="dashboard-brand-icon">B</div>
+            <span>BizPilot<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-business">
+            <span class="sidebar-business-label">YOUR BUSINESS</span>
+            <strong id="sidebar-business-name">My Business</strong>
+        </div>
+
+        <nav class="dashboard-nav">
+
+            <span class="nav-section-label">WORKSPACE</span>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="customers.html" class="nav-link">
+                <span class="nav-icon">C</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="products.html" class="nav-link active">
+                <span class="nav-icon">P</span>
+                <span>Products & Services</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">I</span>
+                <span>Invoices</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">E</span>
+                <span>Expenses</span>
+            </a>
+
+            <span class="nav-section-label management-label">MANAGEMENT</span>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">R</span>
+                <span>Reports</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <span class="nav-icon">S</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+                <div class="help-icon">?</div>
+                <div>
+                    <strong>Need assistance?</strong>
+                    <span>We're here to help</span>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="profile-avatar" id="sidebar-user-avatar">U</div>
+
+                <div class="profile-details">
+                    <strong id="sidebar-user-name">Loading...</strong>
+                    <span id="sidebar-user-role">User</span>
+                </div>
+            </div>
+
+            <button class="logout-button" id="logout-button" type="button">
+                <span>↪</span>
+                Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="mobile-menu-button"
+                    id="mobile-menu-button"
+                    type="button"
+                    aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div>
+                    <span class="topbar-eyebrow">BUSINESS MANAGEMENT</span>
+                    <h1>Products & Services</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-date" id="current-date"></div>
+
+                <div class="profile-area">
+                    <div class="profile-avatar" id="topbar-avatar">U</div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- PAGE HEADING -->
+            <section class="products-heading">
+                <div>
+                    <span class="page-eyebrow">INVENTORY MANAGEMENT</span>
+                    <h1>Products & Services</h1>
+                    <p>Manage your products, services, pricing and stock levels.</p>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="add-product-button"
+                    type="button">
+                    <span>+</span> Add item
+                </button>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="product-statistics">
+
+                <article class="product-stat-card">
+                    <div class="stat-card-top">
+                        <span>Total items</span>
+                        <div class="stat-icon total-icon">P</div>
+                    </div>
+                    <h2 id="total-products">0</h2>
+                    <p>Products and services</p>
+                </article>
+
+                <article class="product-stat-card">
+                    <div class="stat-card-top">
+                        <span>Active products</span>
+                        <div class="stat-icon active-icon">A</div>
+                    </div>
+                    <h2 id="active-products">0</h2>
+                    <p>Currently active items</p>
+                </article>
+
+                <article class="product-stat-card">
+                    <div class="stat-card-top">
+                        <span>Low stock</span>
+                        <div class="stat-icon warning-icon">!</div>
+                    </div>
+                    <h2 id="low-stock-products">0</h2>
+                    <p>Items requiring attention</p>
+                </article>
+
+                <article class="product-stat-card">
+                    <div class="stat-card-top">
+                        <span>Inventory value</span>
+                        <div class="stat-icon value-icon">R</div>
+                    </div>
+                    <h2 id="inventory-value">R0.00</h2>
+                    <p>Value at purchase cost</p>
+                </article>
+
+            </section>
+
+            <!-- INVENTORY PANEL -->
+            <section class="products-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Inventory catalogue</h2>
+                        <p>View and manage your business items.</p>
+                    </div>
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="product-toolbar">
+
+                    <div class="product-search">
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="product-search"
+                            placeholder="Search by name or SKU..."
+                            aria-label="Search products">
+                    </div>
+
+                    <select id="product-type-filter" aria-label="Filter item type">
+                        <option value="">All item types</option>
+                        <option value="PRODUCT">Products</option>
+                        <option value="SERVICE">Services</option>
+                    </select>
+
+                    <select id="product-status-filter" aria-label="Filter status">
+                        <option value="">All statuses</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+                <div
+                    id="product-message"
+                    class="product-message"
+                    role="status">
+                </div>
+
+                <!-- PRODUCT TABLE -->
+                <div class="table-responsive">
+
+                    <table class="product-table">
+
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>SKU</th>
+                                <th>Type</th>
+                                <th>Cost price</th>
+                                <th>Selling price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="product-table-body">
+                            <tr>
+                                <td colspan="8" class="table-loading">
+                                    Loading inventory...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="product-pagination">
+
+                    <span id="product-pagination-info">
+                        Showing 0 items
+                    </span>
+
+                    <div class="pagination-controls">
+
+                        <button
+                            id="previous-product-page"
+                            type="button"
+                            disabled>
+                            Previous
+                        </button>
+
+                        <button
+                            id="next-product-page"
+                            type="button"
+                            disabled>
+                            Next
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div
+    class="modal-overlay"
+    id="product-modal"
+    aria-hidden="true">
+
+    <div
+        class="product-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-modal-title">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="page-eyebrow">INVENTORY ITEM</span>
+                <h2 id="product-modal-title">Add new item</h2>
+                <p>Enter the product or service details.</p>
+            </div>
+
+            <button
+                class="modal-close-button"
+                id="close-product-modal"
+                type="button"
+                aria-label="Close modal">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="product-form">
+
+            <div class="form-field">
+                <label for="product-type">Item type *</label>
+
+                <select id="product-type" name="item_type" required>
+                    <option value="PRODUCT">Physical product</option>
+                    <option value="SERVICE">Service</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="product-name">Item name *</label>
+
+                <input
+                    type="text"
+                    id="product-name"
+                    name="name"
+                    placeholder="Enter item name"
+                    maxlength="180"
+                    required>
+            </div>
+
+            <div class="form-field">
+                <label for="product-description">Description</label>
+
+                <textarea
+                    id="product-description"
+                    name="description"
+                    rows="3"
+                    placeholder="Describe this item">
+                </textarea>
+            </div>
+
+            <div class="form-field">
+                <label for="product-sku">SKU / Item code</label>
+
+                <input
+                    type="text"
+                    id="product-sku"
+                    name="sku"
+                    placeholder="e.g. BP-001"
+                    maxlength="100">
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-field">
+                    <label for="product-cost-price">Cost price (R) *</label>
+
+                    <input
+                        type="number"
+                        id="product-cost-price"
+                        name="cost_price"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="product-selling-price">Selling price (R) *</label>
+
+                    <input
+                        type="number"
+                        id="product-selling-price"
+                        name="selling_price"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="form-grid" id="product-stock-fields">
+
+                <div class="form-field">
+                    <label for="product-stock">Stock quantity *</label>
+
+                    <input
+                        type="number"
+                        id="product-stock"
+                        name="stock_quantity"
+                        min="0"
+                        step="1"
+                        value="0"
+                        required>
+                </div>
+
+                <div class="form-field">
+                    <label for="product-low-stock">Low-stock alert at</label>
+
+                    <input
+                        type="number"
+                        id="product-low-stock"
+                        name="low_stock_threshold"
+                        min="0"
+                        step="1"
+                        value="5"
+                        required>
+                </div>
+
+            </div>
+
+            <div
+                class="modal-form-message"
+                id="product-form-message"
+                role="alert">
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    class="secondary-button"
+                    id="cancel-product-button"
+                    type="button">
+                    Cancel
+                </button>
+
+                <button
+                    class="primary-button"
+                    id="save-product-button"
+                    type="submit">
+                    Save item
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div
+    class="dashboard-toast"
+    id="dashboard-toast"
+    role="status">
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+
+</body>
+</html>

@@ -8,7 +8,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let toastTimeout;
 
+    // =====================================
+    // NOTIFICATIONS
+    // =====================================
+
     function showToast(message) {
+        if (!toast) return;
+
         toast.textContent = message;
         toast.classList.add("show");
 
@@ -19,17 +25,25 @@ document.addEventListener("DOMContentLoaded", async () => {
         }, 3000);
     }
 
-    // Display today's date
+    // =====================================
+    // DATE
+    // =====================================
+
     const dateElement = document.getElementById("current-date");
 
-    dateElement.textContent = new Intl.DateTimeFormat("en-ZA", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-    }).format(new Date());
+    if (dateElement) {
+        dateElement.textContent = new Intl.DateTimeFormat("en-ZA", {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        }).format(new Date());
+    }
 
-    // Check for an authentication token
+    // =====================================
+    // AUTHENTICATION
+    // =====================================
+
     const token = getToken();
 
     if (!token) {
@@ -37,7 +51,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    // Verify the user's session with the backend
     try {
         const response = await fetch(API_ENDPOINTS.me, {
             method: "GET",
@@ -52,7 +65,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        // Display business information
         const user = result.user;
         const business = result.business;
 
@@ -60,55 +72,182 @@ document.addEventListener("DOMContentLoaded", async () => {
         const businessName = business.name || "Your business";
         const role = business.role || "EMPLOYEE";
 
-        document.getElementById("sidebar-business-name").textContent =
-            businessName;
+        const businessElement =
+            document.getElementById("sidebar-business-name");
 
-        document.getElementById("profile-email").textContent = email;
+        const emailElement =
+            document.getElementById("profile-email");
 
-        document.getElementById("profile-role").textContent =
-            role.charAt(0) + role.slice(1).toLowerCase();
+        const roleElement =
+            document.getElementById("profile-role");
 
-        // Use the email prefix as the welcome label
-        const userName = email.split("@")[0];
+        const welcomeElement =
+            document.getElementById("welcome-name");
 
-        document.getElementById("welcome-name").textContent =
-            userName.charAt(0).toUpperCase() + userName.slice(1);
+        const avatarElement =
+            document.getElementById("profile-avatar");
 
-        // Set the profile avatar
-        const initial = email.charAt(0).toUpperCase();
+        if (businessElement) businessElement.textContent = businessName;
+        if (emailElement) emailElement.textContent = email;
 
-        document.getElementById("profile-avatar").textContent = initial;
+        if (roleElement) {
+            roleElement.textContent =
+                role.charAt(0) + role.slice(1).toLowerCase();
+        }
+
+        if (welcomeElement) {
+            const userName = email.split("@")[0];
+
+            welcomeElement.textContent =
+                userName.charAt(0).toUpperCase() + userName.slice(1);
+        }
+
+        if (avatarElement) {
+            avatarElement.textContent = email.charAt(0).toUpperCase();
+        }
+
+        await loadDashboardStats();
 
     } catch (error) {
         console.error("Dashboard authentication error:", error);
-
         showToast("Unable to connect to BizPilot. Please try again.");
     }
 
-    // Logout
-    logoutButton.addEventListener("click", () => {
-        removeToken();
-        window.location.replace("login.html");
-    });
+    // =====================================
+    // QUICK ACTIONS
+    // =====================================
 
-    // Mobile sidebar
-    mobileMenuButton.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-    });
+    const quickActions = document.querySelectorAll(".quick-action");
 
-    // Temporary navigation notices for modules not built yet
-    document.querySelectorAll("[data-coming-soon]").forEach((element) => {
+    quickActions.forEach(button => {
 
-        element.addEventListener("click", (event) => {
-            event.preventDefault();
+        button.addEventListener("click", () => {
 
-            const moduleName = element.dataset.comingSoon;
+            if (button.dataset.comingSoon) {
+                showToast(`${button.dataset.comingSoon} module is coming soon.`);
+                return;
+            }
 
-            showToast(`${moduleName} module is coming soon.`);
+            const label = button.querySelector("strong");
+            const actionName = label
+                ? label.textContent.trim().toLowerCase()
+                : "";
 
-            sidebar.classList.remove("open");
+            if (actionName === "add customer") {
+                window.location.href = "customers.html?action=add";
+                return;
+            }
+
+            if (actionName === "add product") {
+                window.location.href = "products.html?action=add";
+                return;
+            }
+
+            showToast("This action is not available yet.");
+
         });
 
     });
+
+    // =====================================
+    // LOGOUT
+    // =====================================
+
+    if (logoutButton) {
+        logoutButton.addEventListener("click", () => {
+            removeToken();
+            window.location.replace("login.html");
+        });
+    }
+
+    // =====================================
+    // MOBILE SIDEBAR
+    // =====================================
+
+    if (mobileMenuButton && sidebar) {
+        mobileMenuButton.addEventListener("click", () => {
+            sidebar.classList.toggle("open");
+        });
+    }
+
+    // =====================================
+    // UNFINISHED MODULES
+    // =====================================
+
+    document.querySelectorAll("[data-coming-soon]").forEach(element => {
+
+        element.addEventListener("click", event => {
+            event.preventDefault();
+
+            // Quick-action buttons are handled separately above.
+            if (element.classList.contains("quick-action")) return;
+
+            showToast(`${element.dataset.comingSoon} module is coming soon.`);
+
+            if (sidebar) {
+                sidebar.classList.remove("open");
+            }
+        });
+
+    });
+
+    // =====================================
+    // DASHBOARD STATISTICS
+    // =====================================
+
+    async function loadDashboardStats() {
+
+        try {
+            const response = await fetch(API_ENDPOINTS.dashboardStats, {
+                method: "GET",
+                headers: getAuthHeaders()
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to load statistics."
+                );
+            }
+
+            const stats = result.stats;
+
+            const currencyFormatter = new Intl.NumberFormat("en-ZA", {
+                style: "currency",
+                currency: "ZAR",
+                minimumFractionDigits: 2
+            });
+
+            const revenueElement = document.getElementById("total-revenue");
+            const customersElement = document.getElementById("total-customers");
+            const invoicesElement = document.getElementById("total-invoices");
+            const expensesElement = document.getElementById("total-expenses");
+
+            if (revenueElement) {
+                revenueElement.textContent =
+                    currencyFormatter.format(stats.totalRevenue);
+            }
+
+            if (customersElement) {
+                customersElement.textContent =
+                    Number(stats.totalCustomers).toLocaleString("en-ZA");
+            }
+
+            if (invoicesElement) {
+                invoicesElement.textContent =
+                    Number(stats.totalInvoices).toLocaleString("en-ZA");
+            }
+
+            if (expensesElement) {
+                expensesElement.textContent =
+                    currencyFormatter.format(stats.totalExpenses);
+            }
+
+        } catch (error) {
+            console.error("Dashboard statistics error:", error);
+            showToast("Unable to load dashboard statistics.");
+        }
+    }
 
 });

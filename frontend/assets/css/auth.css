@@ -1,0 +1,303 @@
+
+/* ==========================================
+   BIZPILOT AUTHENTICATION DESIGN
+   Full-screen background with centred form
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #172033;
+    background: #0b1530;
+}
+
+/* FULL SCREEN BACKGROUND */
+
+.auth-layout {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: block;
+    overflow: hidden;
+}
+
+/* BACKGROUND IMAGE AND DARK OVERLAY */
+
+.auth-visual {
+    position: fixed;
+    inset: 0;
+    min-height: 100vh;
+    padding: 32px 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    z-index: 0;
+
+    background-color: #0b1530;
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(7, 17, 38, 0.82),
+            rgba(10, 31, 58, 0.70)
+        ),
+        
+        url("../images/bizpilot-background.webp.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* BIZPILOT BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #19a875;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.brand-name {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* HIDE OLD SPLIT-SCREEN CONTENT */
+
+.visual-content,
+.visual-footer {
+    display: none;
+}
+
+/* CENTRED LOGIN / REGISTRATION AREA */
+
+.auth-main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 20px 40px;
+    background: transparent;
+}
+
+/* AUTHENTICATION CARD */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.30);
+    backdrop-filter: blur(12px);
+}
+
+.auth-card h2 {
+    color: #101c2e;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.7px;
+}
+
+.auth-subtitle {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* FORM FIELDS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-control {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-control:focus {
+    border-color: #19a875;
+    box-shadow: 0 0 0 3px rgba(25, 168, 117, 0.13);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.form-help {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* FORM ROW */
+
+.form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 25px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    accent-color: #19a875;
+}
+
+/* PRIMARY BUTTON */
+
+.primary-button {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    border: none;
+    background: #19a875;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.primary-button:hover {
+    background: #14865e;
+    transform: translateY(-2px);
+}
+
+.primary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ACCOUNT SWITCH */
+
+.auth-switch {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 28px;
+}
+
+.auth-switch a {
+    color: #14865e;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* FORM MESSAGES */
+
+.message {
+    display: none;
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.error {
+    display: block;
+    color: #b91c1c;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.message.success {
+    display: block;
+    color: #15803d;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 500px) {
+    .auth-visual {
+        padding: 22px 20px;
+    }
+
+    .brand-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 21px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .auth-main {
+        padding: 85px 15px 25px;
+    }
+
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .auth-card h2 {
+        font-size: 25px;
+    }
+
+    .form-row {
+        flex-wrap: wrap;
+    }
+}

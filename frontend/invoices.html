@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage and track your business invoices with BizPilot.">
+
+    <title>Invoices | BizPilot</title>
+
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/invoices.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">B</div>
+            <div class="brand-details">
+                <h2>BizPilot</h2>
+                <span>BUSINESS MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="sidebar-business">
+            <span class="sidebar-section-label">YOUR BUSINESS</span>
+            <div class="business-profile">
+                <div class="business-avatar">B</div>
+                <div>
+                    <strong id="sidebar-business-name">My Business</strong>
+                    <small>Business Account</small>
+                </div>
+            </div>
+        </div>
+
+        <nav class="dashboard-nav">
+
+            <span class="nav-section-title">WORKSPACE</span>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="customers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="products.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Products & Services</span>
+            </a>
+
+            <a href="invoices.html" class="nav-link active">
+                <span class="nav-icon">▤</span>
+                <span>Invoices</span>
+            </a>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Expenses</span>
+            </a>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">▥</span>
+                <span>Reports</span>
+            </a>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Employees</span>
+            </a>
+
+            <span class="nav-section-title">PREFERENCES</span>
+
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="profile-avatar">U</div>
+                <div class="user-info">
+                    <strong id="profile-name">User</strong>
+                    <small id="profile-email">user@example.com</small>
+                </div>
+            </div>
+
+            <button class="logout-button" id="logout-button">
+                <span>↪</span> Sign out
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+                <div>
+                    <span class="topbar-eyebrow">BUSINESS MANAGEMENT</span>
+                    <h1>Invoices</h1>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-date" id="current-date"></div>
+
+                <div class="profile-area">
+                    <div class="profile-avatar" id="topbar-avatar">U</div>
+
+                    <div class="profile-details">
+                        <strong id="topbar-name">User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="dashboard-content invoice-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Invoice Management</h2>
+                    <p>Create, manage and track invoices for your customers.</p>
+                </div>
+                
+                <button class="primary-button" id="create-invoice-button">
+                    <span>＋</span> Create Invoice
+                        </button>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="invoice-summary-grid">
+
+                <div class="invoice-summary-card">
+                    <div class="summary-card-top">
+                        <span>Total Invoices</span>
+                        <span class="summary-icon blue">▤</span>
+                    </div>
+                    <h3 id="total-invoices">0</h3>
+                    <small>All recorded invoices</small>
+                </div>
+
+                <div class="invoice-summary-card">
+                    <div class="summary-card-top">
+                        <span>Paid</span>
+                        <span class="summary-icon green">✓</span>
+                    </div>
+                    <h3 id="paid-invoices">0</h3>
+                    <small>Successfully paid invoices</small>
+                </div>
+
+                <div class="invoice-summary-card">
+                    <div class="summary-card-top">
+                        <span>Outstanding</span>
+                        <span class="summary-icon orange">◷</span>
+                    </div>
+                    <h3 id="outstanding-invoices">R0.00</h3>
+                    <small>Amount awaiting payment</small>
+                </div>
+
+                <div class="invoice-summary-card">
+                    <div class="summary-card-top">
+                        <span>Overdue</span>
+                        <span class="summary-icon red">!</span>
+                    </div>
+                    <h3 id="overdue-invoices">0</h3>
+                    <small>Invoices past their due date</small>
+                </div>
+
+            </div>
+
+
+<!-- CREATE INVOICE MODAL -->
+<div class="invoice-modal-overlay" id="invoice-modal">
+
+    <div class="invoice-modal">
+
+        <div class="invoice-modal-header">
+            <div>
+                <h2>Create New Invoice</h2>
+                <p>Prepare an invoice for your customer.</p>
+            </div>
+
+            <button type="button" class="invoice-modal-close" id="close-invoice-modal">
+                &times;
+            </button>
+        </div>
+
+        <form id="invoice-form">
+
+            <div class="invoice-form-grid">
+
+                <div class="invoice-form-group">
+                    <label for="invoice-customer">Customer *</label>
+                    <select id="invoice-customer" required>
+                        <option value="">Select customer</option>
+                    </select>
+                </div>
+
+                <div class="invoice-form-group">
+                    <label for="invoice-issue-date">Issue Date *</label>
+                    <input type="date" id="invoice-issue-date" required>
+                </div>
+
+                <div class="invoice-form-group">
+                    <label for="invoice-due-date">Due Date</label>
+                    <input type="date" id="invoice-due-date">
+                </div>
+
+            </div>
+
+            <div class="invoice-items-heading">
+                <h3>Invoice Items</h3>
+
+                <button type="button" class="add-invoice-item" id="add-invoice-item">
+                    + Add Item
+                </button>
+            </div>
+
+            <div id="invoice-items-container">
+
+                <div class="invoice-item-row">
+
+                    <div class="invoice-form-group item-description">
+                        <label>Description *</label>
+                        <select class="item-product">
+                            <option value="">Select product or service</option>
+                        </select>
+                    </div>
+
+                    <div class="invoice-form-group item-quantity">
+                        <label>Quantity *</label>
+                        <input type="number" class="item-quantity-input"
+                               min="0.01" step="0.01" value="1" required>
+                    </div>
+
+                    <div class="invoice-form-group item-price">
+                        <label>Unit Price (R) *</label>
+                        <input type="number" class="item-price-input"
+                               min="0" step="0.01" value="0" required>
+                    </div>
+
+                    <div class="invoice-form-group item-tax">
+                        <label>Tax (%)</label>
+                        <input type="number" class="item-tax-input"
+                               min="0" max="100" step="0.01" value="0">
+                    </div>
+
+                    <button type="button" class="remove-invoice-item" title="Remove item">
+                        &times;
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="invoice-calculation">
+
+                <div>
+                    <label for="invoice-discount">Discount (R)</label>
+                    <input type="number" id="invoice-discount"
+                           min="0" step="0.01" value="0">
+                </div>
+
+                <div class="invoice-total-row">
+                    <span>Subtotal</span>
+                    <strong id="invoice-subtotal">R0.00</strong>
+                </div>
+
+                <div class="invoice-total-row">
+                    <span>Tax</span>
+                    <strong id="invoice-tax">R0.00</strong>
+                </div>
+
+                <div class="invoice-total-row">
+                    <span>Discount</span>
+                    <strong id="invoice-discount-display">R0.00</strong>
+                </div>
+
+                <div class="invoice-total-row grand-total">
+                    <span>Total</span>
+                    <strong id="invoice-total">R0.00</strong>
+                </div>
+
+            </div>
+
+            <div class="invoice-form-group invoice-notes">
+                <label for="invoice-notes">Notes</label>
+                <textarea id="invoice-notes"
+                          rows="3"
+                          placeholder="Additional information for this invoice..."></textarea>
+            </div>
+
+            <div class="invoice-modal-actions">
+
+                <button type="button" class="invoice-cancel-button" id="cancel-invoice">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button" id="save-invoice">
+                    Create Invoice
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- END CREATE INVOICE MODAL -->
+
+            <!-- INVOICE TABLE -->
+            <div class="invoice-panel">
+
+                <div class="invoice-panel-header">
+                    <div>
+                        <h3>All Invoices</h3>
+                        <p>View and manage your business invoices.</p>
+                    </div>
+                </div>
+
+                <div class="invoice-toolbar">
+
+                    <div class="invoice-search">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="invoice-search"
+                            placeholder="Search invoice number or customer..."
+                        >
+                    </div>
+
+                    <select id="invoice-status-filter">
+                        <option value="">All statuses</option>
+                        <option value="DRAFT">Draft</option>
+                        <option value="SENT">Sent</option>
+                        <option value="PARTIALLY_PAID">Partially Paid</option>
+                        <option value="PAID">Paid</option>
+                        <option value="OVERDUE">Overdue</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="invoice-table">
+
+                        <thead>
+                            <tr>
+                                <th>INVOICE</th>
+                                <th>CUSTOMER</th>
+                                <th>ISSUE DATE</th>
+                                <th>DUE DATE</th>
+                                <th>AMOUNT</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="invoice-table-body">
+
+                            <tr>
+                                <td colspan="7" class="table-loading">
+                                    Loading invoices...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="invoice-table-footer">
+                    <span id="invoice-results-count">Showing 0 invoices</span>
+
+                    <div class="pagination-controls">
+                        <button id="previous-page" disabled>Previous</button>
+                        <span id="current-page">Page 1</span>
+                        <button id="next-page" disabled>Next</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/invoices.js"></script>
+
+</body>
+</html>

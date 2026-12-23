@@ -688,5 +688,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (!authenticated) return;
 
-    await refreshData();
+  await refreshData();
+
+// Open the Add Customer modal when arriving from Overview.
+const parameters = new URLSearchParams(window.location.search);
+
+if (parameters.get("action") === "add") {
+    openModal("add");
+
+    // Remove the action parameter from the address bar.
+    window.history.replaceState({}, document.title, window.location.pathname);
+}
 });

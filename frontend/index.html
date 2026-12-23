@@ -1,14 +1,236 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BizPilot</title>
-    <meta http-equiv="refresh" content="0; url=login.html">
+
+    <meta name="description"
+          content="BizPilot helps businesses manage customers, products, sales, invoices and expenses.">
+
+    <title>BizPilot | Run Your Business Smarter</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-    <p>Opening BizPilot...</p>
-    <a href="login.html">Continue to sign in</a>
+
+<body class="landing-page">
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">B</span>
+            <span class="brand-name">BizPilot</span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="header-menu">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- NAVIGATION MENU -->
+        <div class="header-menu" id="header-menu">
+
+            <nav class="main-navigation">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="login-link">Log in</a>
+                <a href="register.html" class="nav-button">Get Started</a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="hero-eyebrow">
+                    BUSINESS MANAGEMENT, SIMPLIFIED
+                </span>
+
+                <h1>
+                    Run your business.
+                    <span>Move forward.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Take control of your business operations with one
+                    organised platform. Manage customers, products,
+                    invoices and expenses without the unnecessary complexity.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="register.html" class="btn-primary">
+                        Get Started
+                        <span>→</span>
+                    </a>
+
+                    <a href="login.html" class="btn-secondary">
+                        Sign in to your account
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span class="status-dot"></span>
+                    Everything your business needs, in one place.
+                </div>
+
+            </div>
+
+            <a href="#about" class="scroll-indicator">
+                <span>Discover BizPilot</span>
+                <span class="scroll-arrow">↓</span>
+            </a>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <div class="section-heading">
+
+                <span class="section-eyebrow">INTRODUCING BIZPILOT</span>
+
+                <h2>
+                    Less time managing.
+                    <span>More time growing.</span>
+                </h2>
+
+                <p>
+                    Your business deserves a better way to stay organised.
+                    BizPilot brings important business activities together
+                    in one convenient workspace.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <span class="section-eyebrow">WHAT YOU CAN MANAGE</span>
+
+                <h2>Everything in one workspace.</h2>
+
+                <p>
+                    Keep track of the essential parts of your business
+                    from one central platform.
+                </p>
+
+            </div>
+
+            <div class="features-grid">
+
+                <article class="feature-card">
+                    <div class="feature-icon">01</div>
+                    <h3>Customers</h3>
+                    <p>
+                        Organise customer information and keep
+                        your business relationships in one place.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">02</div>
+                    <h3>Products & Services</h3>
+                    <p>
+                        Manage your products and services
+                        from a central business workspace.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">03</div>
+                    <h3>Invoices & Sales</h3>
+                    <p>
+                        Keep your sales and invoice information
+                        organised and accessible.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">04</div>
+                    <h3>Expenses</h3>
+                    <p>
+                        Record and organise your business
+                        expenses in one place.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="cta-section">
+
+            <span class="section-eyebrow">YOUR BUSINESS. YOUR CONTROL.</span>
+
+            <h2>Ready to take the next step?</h2>
+
+            <p>
+                Bring your business operations together with BizPilot.
+            </p>
+
+            <a href="register.html" class="btn-primary">
+                Get Started
+                <span>→</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a href="index.html" class="brand footer-brand">
+            <span class="brand-icon">B</span>
+            <span class="brand-name">BizPilot</span>
+        </a>
+
+        <p>
+            © 2026 BizPilot. All rights reserved.
+        </p>
+
+        <a href="#home">Back to top ↑</a>
+
+    </footer>
+
+
+    <!-- NAVIGATION SCRIPT -->
+    <script src="assets/js/landing.js"></script>
+
 </body>
 </html>
